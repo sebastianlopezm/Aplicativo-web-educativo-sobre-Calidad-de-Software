@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calidad de Software — Aplicativo Educativo</title>
+  <meta name="description" content="Aplicativo web educativo sobre Calidad de Software: normas, modelos, estándares, código, pruebas, conclusiones y recomendaciones." />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#94a3b8;--accent:#6ee7b7;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:linear-gradient(180deg,#071025 0%, #071026 60%);color:#e6eef8;line-height:1.5}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:#07203a;font-weight:700}
+    h1{font-size:18px;margin:0}
+    p.lead{color:var(--muted);margin:4px 0 0;font-size:13px}
+    main{display:grid;grid-template-columns:360px 1fr;gap:22px;padding:26px}
+    nav{background:var(--card);padding:16px;border-radius:12px;min-height:420px}
+    nav h2{font-size:14px;margin:0 0 12px}
+    .menu{display:flex;flex-direction:column;gap:8px}
+    .menu button{background:transparent;border:1px solid transparent;padding:10px;border-radius:8px;color:var(--muted);text-align:left;cursor:pointer}
+    .menu button.active{background:var(--glass);border-color:rgba(255,255,255,0.03);color:#e6eef8}
+    section.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+    .content{padding:16px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .section-title h3{margin:0;font-size:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .chip{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+    pre{background:#031023;padding:12px;border-radius:8px;overflow:auto;color:#cfeffd;font-size:13px}
+    .muted{color:var(--muted);font-size:13px}
+    footer{padding:18px 28px;color:var(--muted);font-size:13px}
+    .cta{display:inline-block;padding:10px 14px;border-radius:8px;background:linear-gradient(90deg,#16a34a,#0891b2);color:#02121a;text-decoration:none;margin-left:8px}
+    .link-input{display:flex;gap:8px;margin-top:10px}
+    input[type=text]{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .metrics{display:flex;gap:12px;margin-top:12px}
+    .metric{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:8px;min-width:120px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .tab{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer}
+    .tab.active{background:linear-gradient(90deg,rgba(255,255,255,0.03),transparent)}
+    .notice{background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);padding:10px;border-radius:8px;border:1px dashed rgba(255,255,255,0.03);color:var(--muted);}
+    @media(max-width:900px){main{grid-template-columns:1fr;padding:16px}nav{order:2}header{padding:14px}footer{padding:14px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">CS</div>
+      <div>
+        <h1>Calidad de Software — Aplicativo Educativo</h1>
+        <p class="lead">Guía didáctica interactiva sobre normas, modelos, estándares, código y pruebas.</p>
+      </div>
+    </div>
+    <div>
+      <small class="muted">Versión: 1.0 — Entrega final</small>
+    </div>
+  </header>
+
+  <main>
+    <nav class="card">
+      <h2>Secciones</h2>
+      <div class="menu" role="tablist" aria-label="Secciones del sitio">
+        <button class="active" data-target="inicio">Inicio</button>
+        <button data-target="normas">Normas</button>
+        <button data-target="modelos">Modelos</button>
+        <button data-target="estandares">Estándares</button>
+        <button data-target="codigo">Código & Programación</button>
+        <button data-target="pruebas">Pruebas & Evaluación</button>
+        <button data-target="conclusiones">Conclusiones</button>
+        <button data-target="recomendaciones">Recomendaciones</button>
+      </div>
+
+      <div style="margin-top:16px">
+        <h3 style="font-size:13px;margin:0 0 8px">Métricas rápidas</h3>
+        <div class="metrics">
+          <div class="metric">
+            <div class="muted">Cobertura de ejemplos</div>
+            <div style="font-weight:700">5/5</div>
+          </div>
+          <div class="metric">
+            <div class="muted">Secciones incluidas</div>
+            <div style="font-weight:700">8</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <h3 style="font-size:13px;margin:0 0 8px">Instrucciones de entrega</h3>
+        <ol class="muted" style="padding-left:18px;margin:0">
+          <li>Subir este archivo como <code>index.html</code> a GitHub o Netlify.</li>
+          <li>Hacer público el repositorio o publicación.</li>
+          <li>Agregar el link en el documento PDF de entrega.</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="card">
+      <div class="content" id="main-content">
+
+        <!-- INICIO -->
+        <article id="inicio" class="section">
+          <div class="section-title">
+            <h3>Bienvenida</h3>
+            <div class="muted">Curso: Calidad de Software — Entrega final</div>
+          </div>
+          <p class="muted">Este aplicativo está pensado para estudiantes: explica qué es la calidad del software, muestra normas y modelos, ofrece ejemplos de código y casos de prueba, y concluye con recomendaciones prácticas.</p>
+
+          <div style="margin-top:14px" class="grid">
+            <div class="chip">
+              <strong>Objetivo</strong>
+              <p class="muted">Proveer una guía práctica que conecte teoría (normas y modelos) con práctica (código y pruebas).</p>
+            </div>
+            <div class="chip">
+              <strong>Audiencia</strong>
+              <p class="muted">Estudiantes y equipos de desarrollo en ambientes educativos y reales.</p>
+            </div>
+            <div class="chip">
+              <strong>Resultado</strong>
+              <p class="muted">Documento en APA + link público de la aplicación.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:16px" class="notice">Consejo: para la entrega final sube este archivo a GitHub y habilita GitHub Pages (o a Netlify/Vercel). Incluye el link en el documento PDF.</div>
+        </article>
+
+        <!-- NORMAS -->
+        <article id="normas" class="section" style="display:none">
+          <div class="section-title"><h3>Normas</h3><div class="muted">ISO, IEEE y otros</div></div>
+          <p>Las normas definen requisitos y marcos para asegurar la calidad del software. Aquí se resumen las más relevantes:</p>
+          <ul class="muted">
+            <li><strong>ISO/IEC 25010</strong> — Modelos de calidad (SQuaRE).</li>
+            <li><strong>ISO 9001</strong> — Sistema de gestión de la calidad aplicable a software.</li>
+            <li><strong>IEEE 730</strong> — Plan de aseguramiento de la calidad.</li>
+          </ul>
+          <p class="muted">Para citar en APA (ejemplo): ISO. (2011). <em>ISO/IEC 25010:2011...</em></p>
+        </article>
+
+        <!-- MODELOS -->
+        <article id="modelos" class="section" style="display:none">
+          <div class="section-title"><h3>Modelos</h3><div class="muted">CMMI, Moprosoft, ITIL</div></div>
+          <p class="muted">Los modelos ayudan a evaluar la madurez y los procesos del equipo. Ejemplos:</p>
+          <ol class="muted">
+            <li><strong>CMMI</strong> — Niveles de madurez y prácticas por área.</li>
+            <li><strong>Moprosoft</strong> — Modelo de proceso de software orientado a la industria latinoamericana.</li>
+            <li><strong>ITIL</strong> — Gestión de servicios de TI (cuando aplica).</li>
+          </ol>
+          <div style="margin-top:8px" class="chip"><strong>Ejercicio práctico:</strong> Describe a qué nivel de CMMI pertenecería tu equipo y por qué.</div>
+        </article>
+
+        <!-- ESTANDARES -->
+        <article id="estandares" class="section" style="display:none">
+          <div class="section-title"><h3>Estándares</h3><div class="muted">Prácticas y documentación</div></div>
+          <p class="muted">Los estándares cubren técnicas y artefactos: documentación de requisitos, pruebas, diseño y seguridad. Ejemplos importantes:</p>
+          <ul class="muted">
+            <li><strong>ISO/IEC 9126</strong> — Calidad del producto de software (histórico, reemplazado parcialmente por 25010).</li>
+            <li><strong>IEEE 829</strong> — Formatos de documentación para pruebas.</li>
+          </ul>
+        </article>
+
+        <!-- CODIGO -->
+        <article id="codigo" class="section" style="display:none">
+          <div class="section-title"><h3>Código y Programación</h3><div class="muted">Buenas prácticas y ejemplo</div></div>
+          <p class="muted">Buenas prácticas: nombres significativos, funciones pequeñas, manejo de errores, control de versiones y revisiones de código (code review).</p>
+
+          <h4 style="margin-top:12px">Ejemplo (JavaScript) — función limpia y testeable:</h4>
+          <pre><code>// Valida email sencillo
+function validarEmail(email) {
+  if (typeof email !== 'string') return false;
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return re.test(email.trim().toLowerCase());
+}
+
+// uso
+console.log(validarEmail('ejemplo@dominio.com')) // true
+</code></pre>
+
+          <div style="margin-top:12px" class="muted">Control de versiones: usa ramas para features, pull requests y revisiones antes del merge. Automatiza con CI (GitHub Actions) para ejecutar pruebas.</div>
+        </article>
+
+        <!-- PRUEBAS -->
+        <article id="pruebas" class="section" style="display:none">
+          <div class="section-title"><h3>Pruebas & Evaluación</h3><div class="muted">Tipos y ejemplos</div></div>
+          <p class="muted">Tipos de pruebas fundamentales:</p>
+          <ul class="muted">
+            <li><strong>Unitarias:</strong> prueban funciones individuales.</li>
+            <li><strong>Integración:</strong> componentes que trabajan juntos.</li>
+            <li><strong>Aceptación:</strong> criterios del cliente/usuario.</li>
+          </ul>
+
+          <h4 style="margin-top:8px">Caso de prueba (manual) — Validar registro de usuario</h4>
+          <ol class="muted">
+            <li>Precondición: el usuario está en la página de registro.</li>
+            <li>Paso 1: ingresar correo válido.</li>
+            <li>Paso 2: ingresar contraseña válida.</li>
+            <li>Resultado esperado: la cuenta se crea y aparece mensaje de confirmación.</li>
+          </ol>
+
+          <h4 style="margin-top:8px">Ejemplo de test unitario (Jest)</h4>
+          <pre><code>test('validarEmail detecta email válido', () => {
+  expect(validarEmail('user@test.com')).toBe(true);
+});
+</code></pre>
+
+        </article>
+
+        <!-- CONCLUSIONES -->
+        <article id="conclusiones" class="section" style="display:none">
+          <div class="section-title"><h3>Conclusiones</h3><div class="muted">Resumen final</div></div>
+          <p class="muted">Aplicar normas, modelos y pruebas mejora mantenibilidad, reduce errores y aumenta la confianza del usuario. La automatización y la cultura de calidad son factores clave.</p>
+        </article>
+
+        <!-- RECOMENDACIONES -->
+        <article id="recomendaciones" class="section" style="display:none">
+          <div class="section-title"><h3>Recomendaciones</h3><div class="muted">Prácticas a implementar</div></div>
+          <ul class="muted">
+            <li>Adoptar control de versiones y revisiones periódicas de código.</li>
+            <li>Crear un plan básico de aseguramiento de la calidad (IEEE 730).</li>
+            <li>Automatizar pruebas críticas y ejecutar CI en cada pull request.</li>
+            <li>Mantener documentación mínima: requisitos, casos de prueba y guías de despliegue.</li>
+          </ul>
+        </article>
+
+
+      </div>
+
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>Autor: <strong>Sebastian Fernando Lopez Melo</strong>
+</div>
+    </div>
+  </footer>
+
+  <script>
+    // Navegación entre secciones
+    const buttons = document.querySelectorAll('.menu button');
+    const sections = document.querySelectorAll('article.section');
+    buttons.forEach(b=>b.addEventListener('click', ()=>{
+      buttons.forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const t = b.dataset.target;
+      sections.forEach(s=> s.style.display = (s.id===t)?'block':'none');
+      window.location.hash = t;
+    }));
+
+    // Si hay hash en la URL, abrir sección correspondiente
+    (function openFromHash(){
+      const h = location.hash.replace('#','');
+      if(!h) return;
+      const btn = document.querySelector(`.menu button[data-target="${h}"]`);
+      if(btn) btn.click();
+    })();
+
+  </script>
+</body>
+</html>
